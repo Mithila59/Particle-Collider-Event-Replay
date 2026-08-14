@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Particle Collider Replay - Higgs Boson Desk</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="default">
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="logo-area">
+            ⚛️ <span id="txt-logo">QUANTUM-DESK</span>
+        </div>
+        <div class="nav-steps">
+            <button class="step-btn active" onclick="switchTab(0)" id="nav-step1">1. Welcome</button>
+            <button class="step-btn" onclick="switchTab(1)" id="nav-step2">2. Replay Canvas</button>
+            <button class="step-btn" onclick="switchTab(2)" id="nav-step3">3. Quantum Stats</button>
+        </div>
+        <div class="header-controls">
+            <button class="control-icon-btn" onclick="toggleLanguage()" id="lang-toggle-btn">🌐 বাংলা</button>
+            <button class="control-icon-btn" onclick="openHowItWorks()" title="Help">ℹ️</button>
+            <button class="control-icon-btn" onclick="toggleThemeMenu()" title="Change Theme">🎨</button>
+        </div>
+
+        <!-- Theme Picker Menu -->
+        <div class="theme-dropdown" id="themeMenu">
+            <button class="theme-option" onclick="setTheme('default')"><span class="color-dot" style="background:#00F0FF;"></span> Electric Blue</button>
+            <button class="theme-option" onclick="setTheme('purple')"><span class="color-dot" style="background:#A855F7;"></span> Quantum Purple</button>
+            <button class="theme-option" onclick="setTheme('green')"><span class="color-dot" style="background:#10B981;"></span> Matrix Green</button>
+            <button class="theme-option" onclick="setTheme('amber')"><span class="color-dot" style="background:#F59E0B;"></span> Solar Gold</button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+        <!-- View 1: Welcome / Idle State -->
+        <div class="view-section active" id="view-0">
+            <h1 class="hero-title" id="h-title">Particle Collider Event Replay</h1>
+            <p class="hero-desc" id="h-desc">Experience high-energy CERN proton collisions in real-time. Explore Higgs Boson decay trajectories and quantum particle tracking on an interactive museum touch desk.</p>
+            <div class="btn-group">
+                <button class="primary-action-btn" onclick="switchTab(1)" id="btn-start">START REPLAY</button>
+                <button class="secondary-action-btn" onclick="openHowItWorks()" id="btn-how">HOW IT WORKS</button>
+            </div>
+        </div>
+
+        <!-- View 2: Canvas / Particle Replay -->
+        <div class="view-section" id="view-1">
+            <div class="kiosk-panel">
+                <div class="kiosk-header">
+                    <span id="kiosk-prot-label">Protocol: Higgs Boson Decay Replay</span>
+                    <span id="kiosk-status">Status: Ready for Collision</span>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="colliderCanvas"></canvas>
+                </div>
+                <div class="kiosk-footer-controls">
+                    <button class="primary-action-btn" onclick="triggerCollision()" id="btn-draw-start" style="padding: 8px 16px; font-size: 0.9rem;">Draw Two Circle & Start</button>
+                    <button class="secondary-action-btn" onclick="replayCollision()" id="btn-replay" style="padding: 8px 16px; font-size: 0.9rem;">▶️ Replay</button>
+                    <button class="secondary-action-btn" onclick="resetCollision()" id="btn-retrigger" style="padding: 8px 14px; font-size: 0.85rem;">🔄 Reset</button>
+                    <button class="primary-action-btn" onclick="switchTab(2)" id="btn-analyze" style="padding: 8px 16px; font-size: 0.9rem;">ANALYZE DECAY ➔</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- View 3: Stats & Metrics -->
+        <div class="view-section" id="view-2">
+            <div class="stats-card">
+                <h2 class="stats-title" id="stats-heading">🎉 Collision Analysis Complete</h2>
+                
+                <div class="progress-bar-container">
+                    <div class="progress-label">
+                        <span id="stat-lbl-1">Higgs Boson Decay Signature (H → ZZ* → 4l)</span>
+                        <span id="stat-val-1">94.8% Match</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="fill-1" style="width: 94.8%;"></div>
+                    </div>
+                </div>
+
+                <div class="progress-bar-container">
+                    <div class="progress-label">
+                        <span id="stat-lbl-2">Background Noise Suppression Ratio</span>
+                        <span id="stat-val-2">88.2% Efficiency</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill secondary" id="fill-2" style="width: 88.2%;"></div>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button class="primary-action-btn" onclick="triggerAction('save')" id="btn-save">Save Vector Data</button>
+                    <button class="secondary-action-btn" onclick="triggerAction('print')" id="btn-print">Print Report</button>
+                    <button class="secondary-action-btn" onclick="switchTab(0); resetSession();" id="btn-new" style="border-color: #EF4444; color: #EF4444;">New Session</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Branding -->
+    <footer>
+        <div id="footer-proj">Project: Particle Collider Event Replay (Higgs Boson Desk)</div>
+        <div id="footer-student">Student: Sanjida Akter Mithila</div>
+        <div id="footer-id">ID: 0242310005101859</div>
+        <div class="status-indicator">
+            <div class="status-dot"></div>
+            <span id="footer-status-text">Kiosk Node Online</span>
+        </div>
+    </footer>
+
+    <!-- How It Works Modal -->
+    <div class="modal-overlay" id="howModal" onclick="closeModal(event)">
+        <div class="modal-box">
+            <h3 id="modal-title">System Architecture & Flow</h3>
+            <p id="modal-text">
+                1. <strong>Idle Onboarding:</strong> Hypnotic particle loop running continuously under the 90-second attention rule.<br>
+                2. <strong>Touch Activation:</strong> Visitor initiates high-energy collision simulation.<br>
+                3. <strong>Particle Tracking:</strong> Real-time rendering of lepton and quark trajectories on the touch desk.<br>
+                4. <strong>Analysis & Reset:</strong> Quantum metrics calculation and automatic reset upon session completion.
+            </p>
+            <button class="primary-action-btn" onclick="closeModalDirect()" id="modal-btn" style="width: 100%;">Understood</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
